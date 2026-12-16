@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOHA AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:white;font-family:Arial,sans-serif;padding:25px}
+header{text-align:center;margin:55px 0 35px}
+.logo{font-size:38px;font-weight:bold;color:#2995ff}
+p{color:#9baac0}
+.chat{height:55vh;overflow:auto}
+.message{background:#121d30;padding:15px;border-radius:15px;margin:12px 0;line-height:1.5}
+.input{position:fixed;bottom:25px;left:5%;width:90%;display:flex;gap:8px}
+input{flex:1;background:#121d30;border:1px solid #236acb;border-radius:15px;padding:15px;color:white;font-size:16px;min-width:0}
+button{background:#1685ff;color:white;border:0;border-radius:15px;padding:15px;font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">MOHA AI</div>
+<p>Ton intelligence artificielle personnelle.</p>
+</header>
+<div class="chat" id="chat">
+<div class="message">Salut ! Je suis MOHA AI. Comment puis-je t'aider ?</div>
+</div>
+<div class="input">
+<input id="question" placeholder="Pose ta question...">
+<button onclick="send()">Envoyer</button>
+</div>
+<script>
+function send(){
+let q=document.getElementById('question');
+if(!q.value.trim())return;
+let chat=document.getElementById('chat');
+chat.innerHTML+='<div class="message"><b>Toi :</b> '+q.value.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</div>';
+chat.innerHTML+='<div class="message">Bienvenue sur MOHA AI ! Mon intelligence sera bientôt connectée.</div>';
+q.value='';
+chat.scrollTop=chat.scrollHeight;
+}
+</script>
+</body>
+</html>
